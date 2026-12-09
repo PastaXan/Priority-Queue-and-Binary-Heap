@@ -17,6 +17,7 @@ public class Assignment implements Comparable<Assignment> {
     private int daysUntilDue;
     private int hours;          // estimated hours of work
     // Part B: add a field here to save (cache) the priority.
+    private int priority;
 
     // ---------------------------------------------------------------
     // PROVIDED: do not change.
@@ -31,34 +32,40 @@ public class Assignment implements Comparable<Assignment> {
     }
     // ---------------------------------------------------------------
 
-    public Assignment(String course, String title, int daysUntilDue, int hours) {
+    public Assignment(String cours, String titl, int daysUntilDu, int hour) {
         // TODO 1: throw an IllegalArgumentException if course or title is null,
         //         or if daysUntilDue or hours is negative.
+        if(cours==null||titl==null||daysUntilDu<0||hour<0){throw new IllegalArgumentException("PROBLEM ALERT ALERT");}
 
         // TODO 2: save the four parameters into the fields.
+        course = cours;
+        title = titl;
+        daysUntilDue = daysUntilDu;
+        hours=hour;
 
         // Part B TODO: call computePriority(...) ONE time and save the result.
+        priority = computePriority(daysUntilDu,hour);
     }
 
     public String getCourse() {
-        return null;   // TODO
+        return course;   // TODO
     }
 
     public String getTitle() {
-        return null;   // TODO
+        return title;   // TODO
     }
 
     public int getDaysUntilDue() {
-        return 0;      // TODO
+        return daysUntilDue;      // TODO
     }
 
     public int getHours() {
-        return 0;      // TODO
+        return hours;      // TODO
     }
 
     /** Part A: return daysUntilDue.  Part B: return the cached priority. */
     public int getPriority() {
-        return 0;      // TODO
+        return priority;      // TODO
     }
 
     /**
@@ -68,7 +75,7 @@ public class Assignment implements Comparable<Assignment> {
      */
     @Override
     public int compareTo(Assignment other) {
-        return 0;      // TODO
+        return (getPriority()-other.getPriority());      // TODO
     }
 
     // PROVIDED
