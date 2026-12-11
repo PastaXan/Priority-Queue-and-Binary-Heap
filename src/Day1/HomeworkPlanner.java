@@ -18,12 +18,12 @@ import java.util.Scanner;
 public class HomeworkPlanner {
 
     // Day 2: change MinPQ to Day2.MyMinPQ here (and in the constructor).
-    private MinPQ<Assignment> pq;
+    private Day2.MyMinPQ<Assignment> pq;
 
     /** Create an empty planner. */
     public HomeworkPlanner() {
         // TODO: create a new, empty MinPQ and save it in pq
-        pq = new MinPQ<>();
+        pq = new Day2.MyMinPQ<>();
     }
 
     /** Add an assignment to the planner. */

@@ -1,5 +1,7 @@
 package Day2;
 
+import java.util.NoSuchElementException;
+
 /**
  * A minimum priority queue built on a binary heap.
  *
@@ -25,19 +27,20 @@ public class MyMinPQ<Key extends Comparable<Key>> {
 
     /** Is the priority queue empty? */
     public boolean isEmpty() {
-        return false;  // TODO (Step 1)
+        return n==0;  // TODO (Step 1)
     }
 
     /** Number of keys in the priority queue. */
     public int size() {
-        return -1;     // TODO (Step 1)
+        return n;     // TODO (Step 1)
     }
 
     /** Return (but do not remove) the smallest key. */
     public Key min() {
         // TODO (Step 1): throw a NoSuchElementException if the heap is empty,
         //                otherwise return the smallest key. Where does it live?
-        return null;
+        if(isEmpty()){throw new NoSuchElementException("Empty heap");}
+        return pq[1];
     }
 
     /** Add a key: put it at the end, then swim it up. */
@@ -47,6 +50,10 @@ public class MyMinPQ<Key extends Comparable<Key>> {
         //   1. add one to n
         //   2. put x at the end of the heap (index n)
         //   3. swim it up
+        n++;
+        pq[n]=x;
+        swim(n);
+
     }
 
     /** Remove and return the smallest key: swap root with last, shrink, sink the new root. */
@@ -59,13 +66,23 @@ public class MyMinPQ<Key extends Comparable<Key>> {
         //   4. sink the new root
         //   5. set pq[n + 1] = null so the old key is not left behind
         //   6. return the key you saved in step 1
-        return null;
+        if(isEmpty()){throw new NoSuchElementException("Heap is empty");}
+        Key smallest = pq[1];
+        exch(1,n);
+        n--;
+        sink(1);
+        pq[n+1] = null;
+        return smallest;
     }
 
     /** Move the key at index k UP while it is smaller than its parent. */
     private void swim(int k) {
         // TODO (Step 2): while k is not the root AND its parent is greater than it,
         //                swap k with its parent, then move k up to the parent's index.
+        while(k!=1&&pq[k].compareTo(pq[k/2])<0){
+            exch(k,k/2);
+            k=k/2;
+        }
     }
 
     /** Move the key at index k DOWN while it is larger than its smaller child. */
@@ -75,6 +92,18 @@ public class MyMinPQ<Key extends Comparable<Key>> {
         //   2. if there is a right child (j < n) and it is smaller, use it instead (j++)
         //   3. if pq[k] is NOT greater than pq[j], stop: heap order is fine
         //   4. otherwise swap k and j, and move k down to j
+        while(2*k <= n){
+
+            int j=2*k;
+            if(j<n&&pq[j].compareTo(pq[j+1])>0){
+                j++;
+            }
+            else if(pq[k].compareTo(pq[j])<=0){
+                return;
+            }
+            exch(k,j);
+            k=j;
+        }
     }
 
     // ===================================================================
